@@ -1,5 +1,5 @@
 ---
-title: Let the Demo Begin!
+title: Let The Demo Begin!
 date: December 29, 2026
 category: My Home
 excerpt: The dumpster is scheduled and the demo crew is assembled. We're turning
