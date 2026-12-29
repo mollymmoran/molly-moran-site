@@ -336,7 +336,8 @@ function parseFrontmatter(text) {
   const match = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!match) return { data: {}, content: text };
   const data = {};
-  match[1].split('\n').forEach(line => {
+  // Join wrapped lines (the CMS folds long values onto indented lines)
+  match[1].replace(/\n[ \t]+/g, ' ').split('\n').forEach(line => {
     const [key, ...vals] = line.split(':');
     if (key) data[key.trim()] = vals.join(':').trim().replace(/^"|"$/g, '');
   });
@@ -345,7 +346,7 @@ function parseFrontmatter(text) {
 
 // ─── LOAD POSTS ─────────────────────────────────────────────────
 // List of post files — add new filenames here when you publish
-const POST_FILES = ['posts/2026-08-28-dining-room-update.md', 'posts/2026-05-29-three-ways-to-redo-my-1950s-bathroom.md', 'posts/2026-04-23-designer-spotlight.md', 'posts/2026-03-13-dining-room-plans.md'];
+const POST_FILES = ['posts/2026-12-29-let-the-demo-begin.md', 'posts/2026-08-28-dining-room-update.md', 'posts/2026-05-29-three-ways-to-redo-my-1950s-bathroom.md', 'posts/2026-04-23-designer-spotlight.md', 'posts/2026-03-13-dining-room-plans.md'];
 
 async function loadPosts() {
   const posts = [];
